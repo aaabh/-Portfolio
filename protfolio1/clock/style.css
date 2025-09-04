@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    color: white;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: black;
+    perspective: 100px;
+}
+
+.container {
+    position: relative;
+}
+
+.clock {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background-color: transparent;
+    display: flex;
+    border: 2px solid white;
+    justify-content: center;
+    background-color: #444444;
+    background-size: contain;
+    transform: rotateX(0deg) rotateY(-30deg);
+    position: relative;
+    animation: animateClock 2s linear forwards;
+}
+
+@keyframes animateClock {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg);
+    }
+    100% {
+        box-shadow: 40px 0px 1px rgb(0, 0, 0) inset;
+        transform: rotateX(0deg) rotateY(-30deg);
+    }
+}
+
+#hour.hand {
+    --clr: #885811;
+    --h: 74px;
+    top: 50%;
+    left: 50%;
+}
+
+#min.hand {
+    --clr: #885811;
+    --h: 84px;
+    top: 50%;
+    left: 50%;
+}
+
+#sec.hand {
+    --clr: #885811;
+    --h: 94px;
+    top: 50%;
+    left: 50%;
+}
+
+.clock span {
+    position: absolute;
+    transform: rotate(calc(-30deg * var(--i)));
+    inset: 12px;
+    text-align: center;
+}
+
+.clock span b {
+    transform: rotate(calc(-30deg * var(--i)));
+    display: inline-block;
+    font-size: 25px;
+    color: rgb(255, 255, 255);
+    animation: animate linear 2s forwards;
+    filter: drop-shadow(0 0 5px rgb(0, 0, 0, 0.8));
+}
+
+@keyframes animate {
+    from {
+        transform: translateX(300px) translateY(300px) translateZ(300px);
+    }
+    to {
+        transform: translateX(0px) translateY(0px) translateZ(0px);
+    }
+}
+
+.clock::before {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: black;
+    z-index: 2;
+    left: 48%;
+    top: 48%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.hand {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    transform-origin: center bottom;
+    transition: transform 0.5s;
+}
+
+.hand i {
+    position: absolute;
+    background-color: var(--clr);
+    width: 4px;
+    height: var(--h);
+    border-radius: 8px;
+    transform: translateX(-50%);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+}
